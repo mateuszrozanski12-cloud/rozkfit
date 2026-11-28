@@ -55,7 +55,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <li><b>Funkcje AI</b> („Zdjęcie”, „Opisz”, etykieta, raport tygodnia, plan treningowy, „Co zjeść?”): wysyłamy do Google tylko to, co potrzebne do odpowiedzi, i tego nie zapisujemy.</li>
 <li><b>Ranking znajomych</b>: nick i rangi mięśni.</li>
 <li><b>Udostępnienie produktu innym</b>: nazwa produktu, kod kreskowy i wartości odżywcze.</li>
-<li><b>Pro i limity AI</b>: anonimowy identyfikator, data ważności Pro i liczba użyć AI w danym dniu.</li>
+<li><b>Pro, zakupy i limity AI</b>: anonimowy identyfikator, data ważności Pro, plan subskrypcji i liczba użyć AI w danym dniu. Płatność obsługuje Google Play – nie widzimy danych karty.</li>
 </ul></li>
 <li>Nie sprzedajemy danych i nie używamy ich do reklam.</li>
 </ul>
@@ -70,6 +70,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding-top:18px;color:v
 <p><b>Czytanie etykiet przez AI (opcjonalne):</b> zdjęcie tabeli wartości odżywczych jest wysyłane do naszej funkcji serwerowej i modelu Gemini (Google Cloud) tak samo jak zdjęcia posiłków – nie zapisujemy go.</p>
 <p><b>Raport tygodnia od AI (Pro, opcjonalne):</b> gdy klikniesz „Zrób raport”, aplikacja wysyła na serwer tylko liczby z ostatnich 7 dni (średnie kalorie i makroskładniki, cel kaloryczny, liczba treningów i serii, waga na początku i końcu tygodnia, procent wykonanych nawyków, długość serii). Nie wysyłamy nazw posiłków ani danych osobowych. Gotowy raport zapisuje się tylko w Twoim telefonie.</p>
 <p><b>Dieta i „Co zjeść?” (opcjonalne):</b> rodzaj diety oraz zaznaczenie „bez laktozy” lub „bez glutenu” zapisują się tylko w Twoim telefonie. Gdy w Pro klikniesz „Zaproponuj” w „Co zjeść?”, wysyłamy na serwer i do modelu Gemini (Google Cloud) tylko: ile kalorii i makro zostało na dziś, rodzaj diety, te dwa zaznaczenia, wybrany posiłek i Twoje życzenie, jeśli je wpiszesz. Nie zapisujemy tych danych na serwerze.</p>
+<p><b>Zakup Rozkfit Pro (subskrypcja):</b> płatność w całości obsługuje Google Play – nie widzimy numeru karty ani danych płatniczych. Po zakupie aplikacja wysyła na nasz serwer token zakupu z Google Play, a serwer sprawdza w Google, czy subskrypcja jest aktywna i do kiedy. Zapisujemy przy anonimowym identyfikatorze: datę ważności Pro, wybrany plan i skrót (hash) tokenu zakupu – żeby Pro działało także po zmianie telefonu („Przywróć zakup”). Subskrypcję anulujesz w Google Play → Płatności i subskrypcje.</p>
 <p><b>Plan treningowy od AI (Pro, opcjonalne):</b> gdy klikniesz „Ułóż mój plan”, wysyłamy na serwer i do modelu Gemini (Google Cloud) tylko odpowiedzi z formularza: liczbę dni, cel, poziom, miejsce treningu, czas treningu, wybrane partie mięśni i – jeśli je wpiszesz – krótki opis kontuzji lub ograniczeń. Nie zapisujemy tych danych na serwerze; gotowy plan zapisuje się tylko w Twoim telefonie. Opisu kontuzji nie musisz podawać.</p>
 <p><b>Rozkfit Pro i kody:</b> gdy użyjesz kodu Pro, zapisujemy przy Twoim anonimowym identyfikatorze datę ważności Pro i wykorzystany kod.</p>
 <p><b>Ochrona aplikacji:</b> aplikacja używa Firebase App Check z Google Play Integrity, żeby nasz serwer przyjmował zapytania tylko od prawdziwej aplikacji Rozkfit ze Sklepu Play. Google sprawdza przy tym integralność aplikacji i urządzenia zgodnie ze swoimi zasadami.</p>
