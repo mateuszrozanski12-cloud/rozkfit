@@ -1,0 +1,31 @@
+name: Baza produktów Europy
+
+# Pobiera otwartą bazę Open Food Facts, czyści ją i zapisuje osobny plik dla każdego kraju w folderze baza/.
+# Uruchamianie: Actions → Baza produktów Europy → Run workflow. Potem samo odświeża się raz w miesiącu.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 5 * *'
+
+permissions:
+  contents: write
+
+concurrency: baza
+
+jobs:
+  baza:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 narzedzia/baza.py
+      - name: Zapisz w repo
+        run: |
+          git config user.name "baza"
+          git config user.email "actions@users.noreply.github.com"
+          git add baza
+          git diff --cached --quiet || git commit -m "Baza produktów: odświeżenie"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Pokaż wynik
+        run: cat baza/RAPORT.md >> "$GITHUB_STEP_SUMMARY"
