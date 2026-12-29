@@ -7,7 +7,7 @@ Bez dodatkowych bibliotek. Test: python3 baza.py plik.csv.gz folder
 import gzip, heapq, json, os, re, sys, time, unicodedata, urllib.request, datetime, collections
 
 URL = 'https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz'
-MAX = 30000   # produktów na kraj
+MAX = 100000   # produktów na kraj
 REGION = 7000  # tyle najwyżej z każdego sąsiada, gdy własnych jest mało
 
 # kod: (tagi w Open Food Facts, sąsiedzi do uzupełnienia)
