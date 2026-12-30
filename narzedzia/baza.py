@@ -23,7 +23,7 @@ K = {
  'ua': (['ukraine'], ['md', 'pl']), 'md': (['moldova', 'republic-of-moldova'], ['ro', 'ua', 'bg']), 'si': (['slovenia'], ['hr', 'at']),
  'ba': (['bosnia-and-herzegovina'], ['hr', 'rs', 'si', 'at']), 'me': (['montenegro'], ['rs', 'ba', 'hr', 'si', 'it']),
  'mk': (['north-macedonia', 'macedonia', 'republic-of-macedonia', 'the-former-yugoslav-republic-of-macedonia'], ['rs', 'bg', 'gr']),
- 'al': (['albania'], ['it', 'gr', 'rs']), 'gr': (['greece'], ['cy']), 'cy': (['cyprus'], ['gr', 'gb']), 'mt': (['malta'], ['gb', 'it']),
+ 'al': (['albania'], ['it', 'gr', 'rs']), 'am': (['armenia'], ['ua', 'md', 'bg']), 'gr': (['greece'], ['cy']), 'cy': (['cyprus'], ['gr', 'gb']), 'mt': (['malta'], ['gb', 'it']),
 }
 TAG = {'en:' + t: k for k, (tags, _) in K.items() for t in tags}
 BAD = {'unknown', 'inconnu', 'unbekannt', 'desconocido', 'nieznany', 'test', 'product', 'produkt', 'n/a', 'na', 'none', 'null', 'xxx'}
@@ -35,11 +35,11 @@ GS1 = {
  'rs': ('860',), 'es': ('84',), 'it': ('80', '81', '82', '83'), 'pt': ('560',), 'be': ('54',), 'lu': ('54',), 'ie': ('539',), 'ch': ('76',),
  'at': ('90', '91'), 'se': ('73',), 'no': ('70',), 'dk': ('57',), 'fi': ('64',), 'is': ('569',), 'ee': ('474',), 'lv': ('475',), 'lt': ('477',),
  'cz': ('859',), 'sk': ('858', '859'), 'hu': ('599',), 'ro': ('594',), 'bg': ('380',), 'ua': ('482',), 'md': ('484',), 'si': ('383',), 'ba': ('387',),
- 'me': ('389', '860'), 'mk': ('531',), 'al': ('530',), 'gr': ('520', '521'), 'cy': ('529', '520'), 'mt': ('535',),
+ 'me': ('389', '860'), 'mk': ('531',), 'al': ('530',), 'am': ('485',), 'gr': ('520', '521'), 'cy': ('529', '520'), 'mt': ('535',),
 }
 FR = {'fr', 'be', 'lu', 'ch'}
 FR_WORDS = re.compile(r"\b(au|aux|avec|sans|goût|lait|mélange|noir|pâte|crème|fromage|jus d['’]|à la)\b", re.I)
-CYR = {'rs', 'me', 'ba', 'mk', 'bg', 'ua', 'md'}   # tu cyrylica w nazwach jest normalna
+CYR = {'rs', 'me', 'ba', 'mk', 'bg', 'ua', 'md', 'am'}   # tu cyrylica w nazwach jest normalna
 GREEK = {'gr', 'cy'}
 SR = dict(zip('абвгдђежзијклљмнњопрстћуфхцчџш', 'a b v g d đ e ž z i j k l lj m n nj o p r s t ć u f h c č dž š'.split()))
 
@@ -56,6 +56,8 @@ def name_for(name, k):
             cyr = True
         elif '\u0370' <= ch <= '\u03ff' or '\u1f00' <= ch <= '\u1fff':
             greek = True
+        elif k == 'am' and '\u0530' <= ch <= '\u058f':
+            continue  # pismo ormiańskie
         elif not '\u1e00' <= ch <= '\u1eff':
             return None  # arabskie, gruzińskie, chińskie itd.
     if greek and k not in GREEK or cyr and k not in CYR:
