@@ -39,13 +39,14 @@ Dane: [Open Food Facts](https://world.openfoodfacts.org), licencja [ODbL](https:
 | ME | 688 | 523 | 521 | 20322 | **20843** | 556 KB |
 | MK | 1742 | 1111 | 1088 | 15726 | **16814** | 470 KB |
 | AL | 1235 | 634 | 629 | 15853 | **16482** | 442 KB |
+| AM | 632 | 426 | 425 | 12992 | **13417** | 411 KB |
 | GR | 15426 | 9079 | 8904 | 1986 | **10890** | 322 KB |
 | CY | 3401 | 2335 | 2301 | 14000 | **16301** | 474 KB |
 | MT | 2431 | 1340 | 1324 | 14000 | **15324** | 422 KB |
 
-**Różnych produktów łącznie: 968384** (wierszy w plikach: 1433226)
+**Różnych produktów łącznie: 968784** (wierszy w plikach: 1446643)
 
-Przejrzano 4988346 produktów. Odrzucone: brak wartości: 1005871, kalorie nie pasują do makro: 72083, zła nazwa: 33783, niemożliwe liczby: 4625.
+Przejrzano 4988346 produktów. Odrzucone: brak wartości: 1006055, kalorie nie pasują do makro: 72088, zła nazwa: 33790, niemożliwe liczby: 4625.
 
 ## Test: codzienne zakupy
 
