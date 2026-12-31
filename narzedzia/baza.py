@@ -8,7 +8,8 @@ import gzip, heapq, json, os, re, sys, time, unicodedata, urllib.request, dateti
 
 URL = 'https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz'
 MAX = 100000   # produktów na kraj
-REGION = 7000  # tyle najwyżej z każdego sąsiada, gdy własnych jest mało
+REGION = 20000  # tyle najwyżej z każdego sąsiada, gdy własnych jest mało
+BRAKI = 300  # ile popularnych produktów bez wartości wypisać dla Polski
 
 # kod: (tagi w Open Food Facts, sąsiedzi do uzupełnienia)
 K = {
@@ -37,6 +38,16 @@ GS1 = {
  'cz': ('859',), 'sk': ('858', '859'), 'hu': ('599',), 'ro': ('594',), 'bg': ('380',), 'ua': ('482',), 'md': ('484',), 'si': ('383',), 'ba': ('387',),
  'me': ('389', '860'), 'mk': ('531',), 'al': ('530',), 'am': ('485',), 'gr': ('520', '521'), 'cy': ('529', '520'), 'mt': ('535',),
 }
+# Kod nadany w jednym kraju, a w Open Food Facts nikt tego kraju nie zaznaczył: i tak dodajemy.
+# Bez kodów wspólnych dla dwóch krajów (54, 520, 859 na Słowacji, 860 w Czarnogórze).
+KOD = {p: k for k, ps in GS1.items() for p in ps if k not in ('lu', 'cy') and (k, p) not in (('sk', '859'), ('me', '860'))}
+KOD['520'] = 'gr'
+
+
+def kod_kraju(code):
+    return KOD.get(code[:3]) or KOD.get(code[:2]) if len(code) == 13 else None
+
+
 FR = {'fr', 'be', 'lu', 'ch'}
 FR_WORDS = re.compile(r"\b(au|aux|avec|sans|goût|lait|mélange|noir|pâte|crème|fromage|jus d['’]|à la)\b", re.I)
 CYR = {'rs', 'me', 'ba', 'mk', 'bg', 'ua', 'md', 'am'}   # tu cyrylica w nazwach jest normalna
@@ -114,7 +125,9 @@ def clean(name, brand):
     brand = re.sub(r'\s+', ' ', brand.split(',')[0]).strip()
     if brand and key(brand) not in BAD and key(brand) not in key(name):
         name = f'{brand} {name}'
-    return name[:70].rstrip() if len(name) <= 90 else None
+    if len(name) > 70:
+        name = name[:70].rsplit(' ', 1)[0].rstrip(' ,.;-–|(')
+    return name
 
 
 def values(g):
@@ -122,6 +135,8 @@ def values(g):
     if kcal is None and kj is not None:
         kcal = kj / 4.184
     p, f, c = num(g('proteins_100g')), num(g('fat_100g')), num(g('carbohydrates_100g'))
+    if kcal is None and None not in (p, f, c) and p + f + c > 0 and not num(g('alcohol_100g')):
+        kcal = max(0, 4 * p + 9 * f + 4 * (c - (num(g('polyols_100g')) or 0)) + 2.4 * (num(g('polyols_100g')) or 0))  # wzór z etykiet (UE 1169/2011)
     if None in (kcal, p, f, c):
         return None, 'brak wartości'
     if kcal > 905 or p > 100 or f > 100 or c > 100 or p + f + c > 102:
@@ -173,24 +188,34 @@ def main():
                 time.sleep(30)
         print('Pobrane:', os.path.getsize(src) >> 20, 'MB', flush=True)
     heap = {k: [] for k in K}
+    kodem, braki = collections.Counter(), []
     have, good, why, total = collections.Counter(), collections.Counter(), collections.Counter(), 0
     for g in rows(src):
         total += 1
         if total % 500000 == 0:
             print(total, flush=True)
         ks = {TAG[t] for t in g('countries_tags').split(',') if t in TAG}
-        if not ks:
-            continue
         for k in ks:
             have[k] += 1
-        v, err = values(g)
-        name = clean(g('product_name'), g('brands')) if v else None
-        if not name:
-            why[err or 'zła nazwa'] += 1
-            continue
         code = g('code')
         if not re.fullmatch(r'\d{8,14}', code):
             code = ''
+        kk = kod_kraju(code)
+        dop = kk if kk and kk not in ks else None  # kraj tylko z kodu kreskowego
+        if dop:
+            ks.add(dop)
+        if not ks:
+            continue
+        v, err = values(g)
+        name = clean(g('product_name') or g('generic_name'), g('brands')) if v else None
+        if not name:
+            why[err or 'zła nazwa'] += 1
+            if 'pl' in ks and err == 'brak wartości' and code:
+                nm = clean(g('product_name') or g('generic_name'), g('brands'))
+                sc = num(g('unique_scans_n')) or 0
+                if nm and sc:
+                    braki.append((sc, nm, code))
+            continue
         ns = g('nutriscore_grade').lower()
         portion = num(g('serving_quantity'))
         portion = r1(portion) if portion and 1 <= portion <= 1500 else 0
@@ -201,7 +226,9 @@ def main():
             if not nm:
                 continue
             good[k] += 1
-            rank = ((scans + 0.5) * local(k, code, name, n), full, code)
+            if k == dop:
+                kodem[k] += 1
+            rank = ((scans + 0.5) * local(k, code, name, n) * (0.3 if k == dop else 1), full, code)
             row = [nm, *v, portion, ns if ns in ('a', 'b', 'c', 'd', 'e') else '', code]
             h = heap[k]
             if len(h) < MAX * 2:
@@ -232,7 +259,7 @@ def main():
     os.makedirs(out, exist_ok=True)
     today = datetime.date.today().isoformat()
     info, rep = {}, [f'# Baza produktów Europy ({today})', '', 'Dane: [Open Food Facts](https://world.openfoodfacts.org), licencja [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).',
-                     '', '| Kraj | W Open Food Facts | Po czyszczeniu | Własne w pliku | Od sąsiadów | Razem | Rozmiar |', '|---|---|---|---|---|---|---|']
+                     '', '| Kraj | W Open Food Facts | Po czyszczeniu | W tym po kodzie | Własne w pliku | Od sąsiadów | Razem | Rozmiar |', '|---|---|---|---|---|---|---|---|']
     codes, s_all = set(), 0
     kosz = {}
     try:
@@ -261,9 +288,13 @@ def main():
             bad = [q for q in kosz[k].split('|') if sum(all(w in n for w in key(q).split()) for n in names) < 3]
             q = kosz[k].count('|') + 1
             test.append(f'| {k.upper()} | {q - len(bad)} z {q} | {", ".join(bad) or "–"} |')
-        rep.append(f'| {k.upper()} | {have[k]} | {good[k]} | {len(own)} | {len(extra)} | **{len(lst)}** | {gz >> 10} KB |')
+        rep.append(f'| {k.upper()} | {have[k]} | {good[k]} | {kodem[k]} | {len(own)} | {len(extra)} | **{len(lst)}** | {gz >> 10} KB |')
     rep += ['', f'**Różnych produktów łącznie: {len(codes)}** (wierszy w plikach: {s_all})', '', f'Przejrzano {total} produktów. Odrzucone: ' + ', '.join(f'{a}: {b}' for a, b in why.most_common()) + '.', *test, '']
     json.dump(info, open(f'{out}/index.json', 'w'))
+    braki.sort(key=lambda x: (-x[0], x[1]))
+    with open(f'{out}/BRAKI-PL.md', 'w', encoding='utf-8') as f:
+        f.write(f'# Popularne w Polsce, ale bez wartości ({today})\n\nWystarczy zeskanować w Rozanfit i zrobić zdjęcie tabelki.\n\n| Produkt | Kod |\n|---|---|\n')
+        f.writelines(f'| {n.replace("|", "/")} | {c} |\n' for _, n, c in braki[:BRAKI])
     open(f'{out}/RAPORT.md', 'w', encoding='utf-8').write('\n'.join(rep))
     print('\n'.join(rep))
     if sum(i['own'] for i in info.values()) < 1 or (len(sys.argv) < 2 and info['de']['own'] < 5000):
