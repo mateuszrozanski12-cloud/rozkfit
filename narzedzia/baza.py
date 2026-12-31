@@ -56,6 +56,22 @@ SIECI = re.compile(r"\b(kaufland|k[- ]?classic|k[- ]?bio|k[- ]?take|k[- ]?free|k
 # Kraj: ile najwyżej. Z sąsiednich rynków wszystko, z dalszych tylko najpopularniejsze (większości nie ma w Polsce).
 SIECI_Z = {'pl': {'cz': MAX, 'sk': MAX, 'de': MAX, 'at': MAX, 'hu': MAX, 'ro': MAX, 'lt': MAX, 'hr': MAX, 'bg': MAX, 'fr': 2000, 'es': 2000, 'it': 1000, 'be': 1000, 'gb': 1000, 'nl': 1000}}
 
+# Ta sama sieć w innych krajach: jej produkty z zagranicy idą na koniec pliku każdego kraju, w którym ma sklepy.
+SIEC = [(re.compile(r, re.I), set(k.split())) for r, k in (
+    (r"\b(lidl|milbona|pilos|vemondo|combino|freeway|solevita|crownfield|snack ?day|italiamo|alesto|harvest basket|mcennedy|freshona|baresa|chef select|tastino|belbake|golden sun|sondey|fin carré|saskia|dulano)\b",
+     'hr rs pt lu ie at se dk fi ee lv lt cz sk hu ro bg si gr cy mt'),
+    (r"\b(aldi|hofer|milsani|gut ?bio|moser roth|choceur|just veg|trader joe'?s)\b", 'pt lu ie at hu si'),
+    (r"\b(kaufland|k[- ]?classic|k[- ]?bio|k[- ]?take|k[- ]?free|k[- ]?favourites)\b", 'cz sk ro bg hr md'),
+    (r"\bcarrefour\b", 'lu ro gr al am'),
+    (r"\bauchan\b", 'pt lu ro hu ua'),
+    (r"\btesco\b", 'ie cz sk hu'),
+    (r"\b(billa|clever)\b", 'at cz sk bg'),
+    (r"\bpenny\b", 'at cz hu ro'),
+    (r"\b(spar|despar|s-budget)\b", 'at hu si hr ie no dk gr cy al'),
+)]
+SIEC_Z = ['de', 'at', 'pl', 'cz', 'sk', 'hu', 'ro', 'hr', 'si', 'bg', 'lt', 'it', 'es', 'pt', 'fr', 'be', 'nl', 'gb', 'ie', 'dk', 'se', 'fi', 'gr']
+SIEC_ILE = 2000   # tyle najwyżej z jednej sieci z jednego kraju
+
 
 FR = {'fr', 'be', 'lu', 'ch'}
 FR_WORDS = re.compile(r"\b(au|aux|avec|sans|goût|lait|mélange|noir|pâte|crème|fromage|jus d['’]|à la)\b", re.I)
@@ -280,7 +296,7 @@ def main():
     os.makedirs(out, exist_ok=True)
     today = datetime.date.today().isoformat()
     info, rep = {}, [f'# Baza produktów Europy ({today})', '', 'Dane: [Open Food Facts](https://world.openfoodfacts.org), licencja [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).',
-                     '', '| Kraj | W Open Food Facts | Po czyszczeniu | W tym po kodzie | Własne w pliku | Od sąsiadów | Razem | Rozmiar |', '|---|---|---|---|---|---|---|---|']
+                     '', '| Kraj | W Open Food Facts | Po czyszczeniu | W tym po kodzie | Własne w pliku | Od sąsiadów i z sieci | Razem | Rozmiar |', '|---|---|---|---|---|---|---|---|']
     codes, s_all = set(), 0
     kosz = {}
     try:
@@ -288,6 +304,7 @@ def main():
     except OSError:
         pass
     test = ['', '## Test: codzienne zakupy', '', 'Ile zwykłych rzeczy ma w pliku kraju co najmniej 3 produkty.', '', '| Kraj | Znalezione | Brakuje |', '|---|---|---|']
+    sieci = {(i, nb): [x for x in srt[nb] if x[1][7] and r.search(x[1][0])][:SIEC_ILE] for i, (r, _) in enumerate(SIEC) for nb in SIEC_Z}
     for k, (_, near) in K.items():
         seen = set()
         own = uniq(srt[k], seen, MAX, k)
@@ -301,6 +318,10 @@ def main():
             if len(own) + len(extra) + len(siec) >= MAX:
                 break
             siec += uniq([x for x in srt[nb] if x[1][7] and SIECI.search(x[1][0])], seen, min(ile, MAX - len(own) - len(extra) - len(siec)), k)
+        for (i, nb), l in sieci.items():
+            wolne = MAX - len(own) - len(extra) - len(siec)
+            if nb != k and k in SIEC[i][1] and wolne > 0:
+                siec += uniq(l, seen, wolne, k)
         extra += siec
         lst = own + extra
         body = json.dumps({'v': today, 'src': 'Open Food Facts, ODbL', 'own': len(own), 'p': lst}, ensure_ascii=False, separators=(',', ':'))
