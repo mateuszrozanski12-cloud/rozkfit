@@ -48,6 +48,15 @@ def kod_kraju(code):
     return KOD.get(code[:3]) or KOD.get(code[:2]) if len(code) == 13 else None
 
 
+# Sieci, które działają w Polsce i w innych krajach: ich marki własne z zagranicy idą na koniec polskiego pliku,
+# żeby skan działał od razu. Tylko produkty z kodem, bo po obcej nazwie i tak nikt nie szuka.
+SIECI = re.compile(r"\b(kaufland|k[- ]?classic|k[- ]?bio|k[- ]?take|k[- ]?free|k[- ]?favourites|lidl|milbona|pilos|vemondo|combino|freeway|solevita|crownfield"
+                   r"|snack ?day|italiamo|alesto|harvest basket|mcennedy|freshona|baresa|chef select|tastino|belbake|golden sun|sondey|fin carré|saskia|dulano"
+                   r"|aldi|milsani|gut ?bio|moser roth|choceur|just veg|trader joe'?s|auchan|carrefour)\b", re.I)
+# Kraj: ile najwyżej. Z sąsiednich rynków wszystko, z dalszych tylko najpopularniejsze (większości nie ma w Polsce).
+SIECI_Z = {'pl': {'cz': MAX, 'sk': MAX, 'de': MAX, 'at': MAX, 'hu': MAX, 'ro': MAX, 'lt': MAX, 'hr': MAX, 'bg': MAX, 'fr': 2000, 'es': 2000, 'it': 1000, 'be': 1000, 'gb': 1000, 'nl': 1000}}
+
+
 FR = {'fr', 'be', 'lu', 'ch'}
 FR_WORDS = re.compile(r"\b(au|aux|avec|sans|goût|lait|mélange|noir|pâte|crème|fromage|jus d['’]|à la)\b", re.I)
 CYR = {'rs', 'me', 'ba', 'mk', 'bg', 'ua', 'md', 'am'}   # tu cyrylica w nazwach jest normalna
@@ -137,6 +146,10 @@ def values(g):
     p, f, c = num(g('proteins_100g')), num(g('fat_100g')), num(g('carbohydrates_100g'))
     if kcal is None and None not in (p, f, c) and p + f + c > 0 and not num(g('alcohol_100g')):
         kcal = max(0, 4 * p + 9 * f + 4 * (c - (num(g('polyols_100g')) or 0)) + 2.4 * (num(g('polyols_100g')) or 0))  # wzór z etykiet (UE 1169/2011)
+    if kcal is p is f is c is None:  # zwykła woda bez tabeli: same zera
+        cat = set(g('categories_tags').split(','))
+        if cat & {'en:mineral-waters', 'en:spring-waters', 'en:natural-mineral-waters'} and not any('flavo' in x or 'sweet' in x or 'enriched' in x or 'soda' in x for x in cat):
+            kcal = p = f = c = 0.0
     if None in (kcal, p, f, c):
         return None, 'brak wartości'
     if kcal > 905 or p > 100 or f > 100 or c > 100 or p + f + c > 102:
@@ -189,6 +202,11 @@ def main():
         print('Pobrane:', os.path.getsize(src) >> 20, 'MB', flush=True)
     heap = {k: [] for k in K}
     kodem, braki = collections.Counter(), []
+    ai, z_ai = {}, 0  # wartości przepisane przez AI ze zdjęć tabeli (narzedzia/uzupelnij.py)
+    try:
+        ai = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'uzupelnione.json'), encoding='utf-8'))
+    except OSError:
+        pass
     have, good, why, total = collections.Counter(), collections.Counter(), collections.Counter(), 0
     for g in rows(src):
         total += 1
@@ -207,6 +225,9 @@ def main():
         if not ks:
             continue
         v, err = values(g)
+        if not v and err == 'brak wartości' and code in ai:
+            v, err = tuple(ai[code]), ''
+            z_ai += 1
         name = clean(g('product_name') or g('generic_name'), g('brands')) if v else None
         if not name:
             why[err or 'zła nazwa'] += 1
@@ -275,6 +296,12 @@ def main():
             if len(own) + len(extra) >= MAX:
                 break
             extra += uniq(srt[nb], seen, min(REGION, MAX - len(own) - len(extra)), k)
+        siec = []
+        for nb, ile in SIECI_Z.get(k, {}).items():
+            if len(own) + len(extra) + len(siec) >= MAX:
+                break
+            siec += uniq([x for x in srt[nb] if x[1][7] and SIECI.search(x[1][0])], seen, min(ile, MAX - len(own) - len(extra) - len(siec)), k)
+        extra += siec
         lst = own + extra
         body = json.dumps({'v': today, 'src': 'Open Food Facts, ODbL', 'own': len(own), 'p': lst}, ensure_ascii=False, separators=(',', ':'))
         with open(f'{out}/{k}.json', 'w', encoding='utf-8') as f:
@@ -289,7 +316,7 @@ def main():
             q = kosz[k].count('|') + 1
             test.append(f'| {k.upper()} | {q - len(bad)} z {q} | {", ".join(bad) or "–"} |')
         rep.append(f'| {k.upper()} | {have[k]} | {good[k]} | {kodem[k]} | {len(own)} | {len(extra)} | **{len(lst)}** | {gz >> 10} KB |')
-    rep += ['', f'**Różnych produktów łącznie: {len(codes)}** (wierszy w plikach: {s_all})', '', f'Przejrzano {total} produktów. Odrzucone: ' + ', '.join(f'{a}: {b}' for a, b in why.most_common()) + '.', *test, '']
+    rep += ['', f'**Różnych produktów łącznie: {len(codes)}** (wierszy w plikach: {s_all})', '', f'Uzupełnione przez AI ze zdjęć: {z_ai}.', '', f'Przejrzano {total} produktów. Odrzucone: ' + ', '.join(f'{a}: {b}' for a, b in why.most_common()) + '.', *test, '']
     json.dump(info, open(f'{out}/index.json', 'w'))
     braki.sort(key=lambda x: (-x[0], x[1]))
     with open(f'{out}/BRAKI-PL.md', 'w', encoding='utf-8') as f:
