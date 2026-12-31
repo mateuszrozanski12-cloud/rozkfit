@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Baza produktów dla krajów Europy z Open Food Facts (licencja ODbL).
 
-Wynik: baza/<kraj>.json = {"v": data, "src": ..., "p": [[nazwa, kcal, białko, tłuszcz, węgle, porcja_g, nutri, kod], ...]}
+Wynik: baza/<kraj>.json = {"v": data, "src": ..., "p": [[nazwa, kcal, białko, tłuszcz, węgle, porcja_g, nutri, kod, [błonnik, cukry, sód mg]?], ...]}
 Bez dodatkowych bibliotek. Test: python3 baza.py plik.csv.gz folder
 """
 import gzip, heapq, json, os, re, sys, time, unicodedata, urllib.request, datetime, collections
@@ -182,6 +182,13 @@ def values(g):
     return (r1(kcal) if kcal < 10 else round(kcal), r1(p), r1(f), r1(c)), ''
 
 
+def etykieta(g):
+    """[błonnik g, cukry g, sód mg] na 100 g, -1 = nie podano. Pusta lista, gdy nie ma nic."""
+    f, s, na = num(g('fiber_100g')), num(g('sugars_100g')), num(g('sodium_100g'))
+    m = [r1(f) if f is not None and f <= 100 else -1, r1(s) if s is not None and s <= 100 else -1, round(na * 1000) if na is not None and na <= 40 else -1]
+    return [] if m == [-1, -1, -1] else [m]
+
+
 def rows(src):
     with gzip.open(src, 'rt', encoding='utf-8', errors='replace', newline='\n') as fh:
         head = fh.readline().rstrip('\r\n').split('\t')
@@ -266,7 +273,7 @@ def main():
             if k == dop:
                 kodem[k] += 1
             rank = ((scans + 0.5) * local(k, code, name, n) * (0.3 if k == dop else 1), full, code)
-            row = [nm, *v, portion, ns if ns in ('a', 'b', 'c', 'd', 'e') else '', code]
+            row = [nm, *v, portion, ns if ns in ('a', 'b', 'c', 'd', 'e') else '', code, *etykieta(g)]
             h = heap[k]
             if len(h) < MAX * 2:
                 heapq.heappush(h, (rank, row))
