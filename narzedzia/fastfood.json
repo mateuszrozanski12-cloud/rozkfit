@@ -1,0 +1,2922 @@
+{
+"es": {
+"p": [
+[
+"Whopper (Burger King)",
+222,
+10.5,
+12.5,
+16.9,
+289
+],
+[
+"Doble Whopper (Burger King)",
+236,
+13.7,
+14.5,
+13,
+378
+],
+[
+"Triple Whopper (Burger King)",
+245,
+15.6,
+15.7,
+10.7,
+467
+],
+[
+"Doble Cheese Bacon XXL (Burger King)",
+268,
+17.7,
+16.4,
+12.6,
+358
+],
+[
+"Steakhouse (Burger King)",
+279,
+12.9,
+17.7,
+17.8,
+296
+],
+[
+"Doble Steakhouse (Burger King)",
+279,
+15.4,
+18.5,
+13.8,
+385
+],
+[
+"Big King (Burger King)",
+262,
+12.8,
+13.7,
+21.4,
+200
+],
+[
+"Big King Chicken (Burger King)",
+251,
+7.8,
+14.1,
+22.4,
+255
+],
+[
+"Big King XXL (Burger King)",
+259,
+15.7,
+15.9,
+13.4,
+379
+],
+[
+"Hamburger (Burger King)",
+231,
+11.9,
+9.6,
+23.2,
+100
+],
+[
+"Cheeseburger (Burger King)",
+241,
+12.5,
+11.2,
+21.6,
+111
+],
+[
+"Chicken Burger (Burger King)",
+308,
+7.5,
+19.9,
+23.8,
+144
+],
+[
+"Crispy Chicken (Burger King)",
+275,
+8.7,
+17.6,
+19.6,
+184
+],
+[
+"Long Chicken (Burger King)",
+275,
+10.3,
+16.4,
+21.6,
+213
+],
+[
+"Doble Cheeseburger (Burger King)",
+255,
+15.3,
+14,
+16.3,
+152
+],
+[
+"Doble Cheeseburger BBQ (Burger King)",
+258,
+15.2,
+14,
+17.3,
+151
+],
+[
+"CBK (1 filete) (Burger King)",
+283,
+12.4,
+16.7,
+20.8,
+270
+],
+[
+"CBK (2 filetes) (Burger King)",
+273,
+13.9,
+16.2,
+17.8,
+360
+],
+[
+"Whopper Spicy (Burger King)",
+212,
+10.7,
+11.4,
+18.6,
+304
+],
+[
+"Doble Whopper Spicy (Burger King)",
+228,
+13.7,
+13.6,
+14.5,
+393
+],
+[
+"Triple Whopper Spicy (Burger King)",
+238,
+15.6,
+15,
+11.9,
+482
+],
+[
+"Long Chicken Spicy (Burger King)",
+249,
+10.8,
+11.6,
+25.2,
+217
+],
+[
+"Krispper Original (1 carne) (Burger King)",
+263,
+11.8,
+15.7,
+18.1,
+304
+],
+[
+"Krispper Original (2 carnes) (Burger King)",
+236,
+13.5,
+13.1,
+15.5,
+444
+],
+[
+"Krispper Spicy (1 carne) (Burger King)",
+244,
+12.2,
+13.3,
+18.4,
+292
+],
+[
+"Krispper Spicy (2 carnes) (Burger King)",
+222,
+13.8,
+11.4,
+15.7,
+432
+],
+[
+"Grand Whiskey BBQ (1 carne) (Burger King)",
+259,
+13.5,
+13,
+22.5,
+299
+],
+[
+"Grand Whiskey BBQ (2 carnes) (Burger King)",
+264,
+16,
+14.8,
+17.4,
+388
+],
+[
+"Grand Whiskey BBQ Pollo (1 carne) (Burger King)",
+248,
+10.7,
+11.1,
+26.5,
+298
+],
+[
+"Grand Whiskey BBQ Pollo (2 carnes) (Burger King)",
+246,
+11.4,
+11.7,
+23.6,
+386
+],
+[
+"Stacker Huevo (1 carne) (Burger King)",
+289,
+14.3,
+18.3,
+16.3,
+276
+],
+[
+"Stacker Huevo (2 carnes) (Burger King)",
+287,
+16.7,
+19,
+12.5,
+365
+],
+[
+"Stacker Huevo (3 carnes) (Burger King)",
+288,
+18.1,
+19.7,
+10.1,
+477
+],
+[
+"Stacker Huevo Crispy (1 carne) (Burger King)",
+277,
+11.3,
+16.1,
+20.7,
+275
+],
+[
+"Stacker Huevo Crispy (2 carnes) (Burger King)",
+268,
+12,
+15.7,
+19.1,
+363
+],
+[
+"Stacker Huevo Crispy (3 carnes) (Burger King)",
+267,
+12.7,
+15.9,
+17.6,
+474
+],
+[
+"Baby Whopper (Burger King)",
+223,
+10,
+11.1,
+20.2,
+123
+],
+[
+"Baby Steakhouse (Burger King)",
+270,
+12,
+15.1,
+21.6,
+132
+],
+[
+"Baby Big King (Burger King)",
+262,
+11,
+14.8,
+20.5,
+130
+],
+[
+"Whopper Vegetal (Burger King)",
+199,
+9.1,
+9.6,
+17.4,
+291
+],
+[
+"Long Vegetal (Burger King)",
+289,
+7.8,
+16.6,
+25.1,
+212
+],
+[
+"Stacker Plant Based (1 carne) (Burger King)",
+285,
+12.9,
+16,
+20,
+237
+],
+[
+"Stacker Plant Based (2 carnes) (Burger King)",
+263,
+14.6,
+14.8,
+15.2,
+327
+],
+[
+"Stacker Huevo Plant Based (1 carne) (Burger King)",
+265,
+12.9,
+15.2,
+17,
+277
+],
+[
+"Stacker Huevo Plant Based (2 carnes) (Burger King)",
+250,
+14.5,
+14.4,
+13.4,
+367
+],
+[
+"Stacker Huevo Plant Based (3 carnes) (Burger King)",
+246,
+15.5,
+14.4,
+11.1,
+480
+],
+[
+"Whopper sin gluten (Burger King)",
+233,
+8.8,
+14,
+17.9,
+282
+],
+[
+"Burger sin gluten (Burger King)",
+276,
+12.7,
+12.7,
+27.3,
+165
+],
+[
+"Cheeseburger sin gluten (Burger King)",
+284,
+13.4,
+14.4,
+24.6,
+187
+],
+[
+"Alitas de pollo (3 uds.) (Burger King)",
+203,
+21.2,
+12.8,
+1.2,
+117
+],
+[
+"Alitas de pollo (6 uds.) (Burger King)",
+203,
+21.2,
+12.8,
+1.2,
+234
+],
+[
+"King Aros de cebolla (5 uds.) (Burger King)",
+241,
+3.9,
+11.5,
+30.5,
+59
+],
+[
+"King Aros de cebolla (7 uds.) (Burger King)",
+243,
+3.9,
+11.7,
+30.5,
+82
+],
+[
+"King Aros de cebolla (13 uds.) (Burger King)",
+242,
+3.9,
+11.8,
+30.1,
+153
+],
+[
+"King Nuggets (3 uds.) (Burger King)",
+252,
+14.1,
+13,
+18,
+54
+],
+[
+"King Nuggets (5 uds.) (Burger King)",
+251,
+14,
+13.1,
+18.1,
+72
+],
+[
+"King Nuggets (6 uds.) (Burger King)",
+251,
+14,
+13,
+18,
+108
+],
+[
+"King Nuggets (9 uds.) (Burger King)",
+251,
+14,
+13,
+18,
+162
+],
+[
+"King Nuggets (20 uds.) (Burger King)",
+251,
+14,
+13,
+18,
+360
+],
+[
+"Patatas fritas pequeñas (Burger King)",
+243,
+3.3,
+9.8,
+34.1,
+90
+],
+[
+"Patatas fritas medianas (Burger King)",
+243,
+3.3,
+10.1,
+34,
+159
+],
+[
+"Patatas fritas grandes (Burger King)",
+243,
+3.3,
+10.1,
+33.9,
+218
+],
+[
+"Patatas fritas gigantes (Burger King)",
+243,
+3.3,
+10.2,
+34.1,
+264
+],
+[
+"Patatas Supreme medianas (Burger King)",
+203,
+3,
+10.1,
+23.9,
+159
+],
+[
+"Patatas Supreme grandes (Burger King)",
+203,
+3,
+9.6,
+23.9,
+218
+],
+[
+"Patatas Supreme gigantes (Burger King)",
+203,
+3,
+9.8,
+23.9,
+264
+],
+[
+"King Fries Cheese + Bacon + Crispy Onion (Burger King)",
+269,
+5.7,
+13.9,
+29.2,
+209
+],
+[
+"King Fries Cheese + Crispy Onion (Burger King)",
+261,
+4.4,
+13.1,
+30.7,
+199
+],
+[
+"King Fries Cheese + Bacon (Burger King)",
+252,
+6,
+12.6,
+28.6,
+199
+],
+[
+"King Supreme Cheese + Bacon + Crispy Onion (Burger King)",
+234,
+5.4,
+13.3,
+22.1,
+240
+],
+[
+"King Supreme Cheese + Crispy Onion (Burger King)",
+225,
+4,
+12.6,
+22.6,
+230
+],
+[
+"King Supreme Cheese + Bacon (Burger King)",
+217,
+5.2,
+11.7,
+21.3,
+230
+],
+[
+"King Fries Spicy (Burger King)",
+284,
+4.7,
+14.9,
+31.7,
+253
+],
+[
+"King Supreme Spicy (Burger King)",
+306,
+3.2,
+17.3,
+32.6,
+264
+],
+[
+"Chicken Fries (6 uds.) (Burger King)",
+243,
+16.7,
+13.9,
+13.9,
+72
+],
+[
+"Chicken Fries (9 uds.) (Burger King)",
+243,
+16.7,
+13.9,
+13.9,
+108
+],
+[
+"Gouda Rings (4 uds.) (Burger King)",
+311,
+9.5,
+17,
+30,
+303
+],
+[
+"Gouda Rings (8 uds.) (Burger King)",
+311,
+9.5,
+17,
+30,
+606
+],
+[
+"Wild Bacon Cheesefries clásicas (Burger King)",
+251,
+5.5,
+12.2,
+28.5,
+262
+],
+[
+"Wild Bacon Cheesefries Supreme (Burger King)",
+286,
+3.9,
+15.8,
+30.4,
+273
+],
+[
+"Ensalada con queso de cabra (Burger King)",
+128,
+9.3,
+9.4,
+1.9,
+261
+],
+[
+"Ensalada King César con queso de cabra (Burger King)",
+161,
+11.8,
+10,
+6,
+415
+],
+[
+"Brownie (Burger King)",
+448,
+5,
+23.5,
+53.1,
+115
+],
+[
+"Cono de vainilla (Burger King)",
+174,
+3.5,
+3.6,
+31.9,
+72
+],
+[
+"King Fusion (Burger King)",
+130,
+2.7,
+3.5,
+22,
+140
+],
+[
+"Mini King Fusion (Burger King)",
+130,
+2.8,
+3.5,
+22,
+80
+],
+[
+"King Shake (Burger King)",
+130,
+2.7,
+3.5,
+22,
+320
+],
+[
+"Sandy (Burger King)",
+130,
+2.7,
+3.5,
+22,
+140
+],
+[
+"Mini Sandy (Burger King)",
+217,
+4.5,
+5.8,
+36.7,
+60
+],
+[
+"Mayonesa (Burger King)",
+595,
+0.5,
+65.2,
+1.9,
+21
+],
+[
+"Salsa barbacoa (Burger King)",
+157,
+2.1,
+1.1,
+36.1,
+28
+],
+[
+"Dip mostaza y miel (Burger King)",
+320,
+1.6,
+27.2,
+15.2,
+25
+],
+[
+"Dip de queso (Burger King)",
+209,
+9.7,
+15.7,
+6.9,
+35
+],
+[
+"Dip Sour Cream (Burger King)",
+408,
+1.6,
+42,
+7.6,
+25
+],
+[
+"Ketchup (Burger King)",
+100,
+2,
+0,
+24,
+10
+],
+[
+"Salsa César (Burger King)",
+462,
+2,
+46,
+10,
+50
+],
+[
+"Dip Korean BBQ (Burger King)",
+195,
+4,
+0.8,
+45,
+80
+]
+]
+},
+"ch": {
+"p": [
+[
+"Original Chicken Piece (KFC)",
+241,
+19.6,
+14.4,
+9.3,
+97
+],
+[
+"Hot Wing (upper) (KFC)",
+323,
+19.4,
+22.6,
+12.9,
+31
+],
+[
+"Hot Wing (lower) (KFC)",
+314,
+19,
+19,
+9.5,
+21
+],
+[
+"Filet Bite (1 pc) (KFC)",
+232,
+20,
+12,
+12,
+25
+],
+[
+"Crispy (1 pc) (KFC)",
+237,
+19.5,
+12.2,
+9.8,
+41
+],
+[
+"Double Crispy Classic Burger (KFC)",
+239,
+12,
+10.8,
+22.8,
+167
+],
+[
+"Crispy Cheese Burger (KFC)",
+239,
+11.2,
+7.8,
+31,
+116
+],
+[
+"Crispy Chili Cheese Burger (KFC)",
+284,
+10.3,
+13.8,
+29.3,
+116
+],
+[
+"Classic Original Burger (KFC)",
+241,
+12.7,
+10.2,
+23.4,
+205
+],
+[
+"Classic Zinger Burger (KFC)",
+245,
+13.5,
+11,
+23,
+200
+],
+[
+"Classic Veggie Burger (KFC)",
+227,
+8.4,
+9.4,
+25.1,
+191
+],
+[
+"Colonel Original Burger (KFC)",
+233,
+11.9,
+11.5,
+20.2,
+243
+],
+[
+"Colonel Veggie Burger (KFC)",
+221,
+8.3,
+10.5,
+21.8,
+229
+],
+[
+"Double Colonel Original Burger (KFC)",
+235,
+14.5,
+11.8,
+17.4,
+339
+],
+[
+"Kentucky BBQ Original Burger (KFC)",
+220,
+12.2,
+8.8,
+22.3,
+238
+],
+[
+"Kentucky BBQ Zinger Burger (KFC)",
+223,
+12.4,
+9,
+21.9,
+233
+],
+[
+"Double Kentucky BBQ Original Burger (KFC)",
+229,
+14.8,
+10.4,
+18.6,
+345
+],
+[
+"Double Kentucky BBQ Zinger Burger (KFC)",
+234,
+15.5,
+10.7,
+17.9,
+335
+],
+[
+"Cheese & Bacon Burger (KFC)",
+248,
+14.2,
+12.1,
+19.7,
+239
+],
+[
+"Double Cheese & Bacon Burger (KFC)",
+249,
+16.2,
+12.7,
+16.5,
+346
+],
+[
+"Zinger Cheese & Bacon Burger (Chili Bun) (KFC)",
+257,
+15,
+12.6,
+20.2,
+247
+],
+[
+"Zinger Cheese & Bacon Burger (Brioche) (KFC)",
+245,
+14,
+12,
+19.4,
+242
+],
+[
+"Twister Wrap (KFC)",
+194,
+9.4,
+8.5,
+18.8,
+223
+],
+[
+"Veggie Twister Wrap (KFC)",
+186,
+7.1,
+8,
+20.1,
+224
+],
+[
+"Bacon & Cheese Flatbread (KFC)",
+275,
+15.2,
+12.5,
+24.6,
+224
+],
+[
+"Bacon & Cheese Zinger Flatbread (KFC)",
+279,
+16,
+12.8,
+24.2,
+219
+],
+[
+"Veggie Tender (1 pc) (KFC)",
+205,
+12.2,
+9.8,
+12.2,
+41
+],
+[
+"French fries small (KFC)",
+282,
+3.8,
+12.5,
+38.8,
+80
+],
+[
+"French fries large (KFC)",
+283,
+3.8,
+12.3,
+38.5,
+130
+],
+[
+"Cheese & Bacon fries (KFC)",
+296,
+5.1,
+17.4,
+29.7,
+195
+],
+[
+"Cheese fries veggie (KFC)",
+282,
+3.9,
+15,
+32.2,
+180
+],
+[
+"Mashed potato (KFC)",
+58,
+1.8,
+0.6,
+11.8,
+170
+],
+[
+"Mashed potato with gravy (KFC)",
+56,
+1.5,
+0.5,
+11.5,
+200
+],
+[
+"Gravy (KFC)",
+44,
+1.1,
+0,
+7.8,
+90
+],
+[
+"Coleslaw (KFC)",
+151,
+0.9,
+11,
+10,
+150
+],
+[
+"Corncob (KFC)",
+111,
+4,
+2.4,
+19.2,
+125
+],
+[
+"Cheese Bites (1 pc) (KFC)",
+341,
+5.9,
+23.5,
+23.5,
+17
+],
+[
+"Mozzarella Sticks (1 pc) (KFC)",
+343,
+17.4,
+21.7,
+21.7,
+23
+],
+[
+"Salad with Filet Bites (no dressing) (KFC)",
+93,
+6.8,
+4.1,
+6.4,
+296
+],
+[
+"Salad (no dressing) (KFC)",
+23,
+1,
+0.5,
+3,
+197
+],
+[
+"Salad with 2 Veggie Tenders (no dressing) (KFC)",
+76,
+4.3,
+3.2,
+6.1,
+279
+],
+[
+"Balsamic dressing (KFC)",
+89,
+0,
+2.7,
+13.3,
+75
+],
+[
+"Joghurt dressing (KFC)",
+211,
+1.3,
+20,
+6.7,
+75
+],
+[
+"French dressing (KFC)",
+189,
+0,
+16,
+10.7,
+75
+],
+[
+"Garlic Sauce Dip (KFC)",
+343,
+0,
+30.4,
+17.4,
+23
+],
+[
+"Sweet & Sour Dip (KFC)",
+143,
+0,
+0,
+34.8,
+23
+],
+[
+"Original Dip (KFC)",
+387,
+0,
+39.1,
+13,
+23
+],
+[
+"Spicy Creamy Dip (KFC)",
+478,
+0,
+47.8,
+13,
+23
+],
+[
+"Creamy Curry Dip (KFC)",
+404,
+0,
+34.8,
+17.4,
+23
+],
+[
+"Smoky BBQ Dip (KFC)",
+140,
+0,
+0,
+34,
+25
+],
+[
+"Guacamole Dip (KFC)",
+194,
+2,
+18,
+6,
+50
+],
+[
+"Warm Cheese Sauce (KFC)",
+188,
+10,
+15,
+3.8,
+80
+],
+[
+"Chocolate Cookie (KFC)",
+489,
+5.6,
+23.6,
+63.9,
+72
+],
+[
+"Double Chocolate Cookie (KFC)",
+481,
+5.6,
+23.6,
+61.1,
+72
+],
+[
+"Milkshake Strawberry 0.3 l (KFC)",
+140,
+2.3,
+4,
+23.7,
+300
+],
+[
+"Milkshake Strawberry 0.5 l (KFC)",
+139,
+2.4,
+3.8,
+23.4,
+500
+],
+[
+"Milkshake Chocolate 0.3 l (KFC)",
+156,
+3,
+7,
+20,
+300
+],
+[
+"Milkshake Chocolate 0.5 l (KFC)",
+156,
+2.8,
+7.2,
+20,
+500
+],
+[
+"Milkshake Toffee 0.3 l (KFC)",
+151,
+2.7,
+4,
+26,
+300
+],
+[
+"Milkshake Toffee 0.5 l (KFC)",
+150,
+2.6,
+4.2,
+25.6,
+500
+],
+[
+"Milkshake Classic 0.3 l (KFC)",
+125,
+2.7,
+4.7,
+18,
+300
+],
+[
+"Milkshake Classic 0.5 l (KFC)",
+125,
+2.8,
+4.6,
+18,
+500
+],
+[
+"KitKat milkshake 0.3 l (KFC)",
+158,
+2.4,
+5.3,
+24.9,
+245
+],
+[
+"KitKat milkshake 0.5 l (KFC)",
+159,
+2.7,
+5.2,
+24.9,
+405
+],
+[
+"Sundae chocolate (KFC)",
+203,
+3.3,
+10.8,
+23.3,
+120
+],
+[
+"Sundae strawberry (KFC)",
+140,
+2.5,
+4.2,
+23.3,
+120
+],
+[
+"Sundae toffee (KFC)",
+151,
+2.5,
+4.2,
+25.8,
+120
+],
+[
+"Sundae KitKat (KFC)",
+189,
+2.6,
+6.1,
+29.6,
+115
+],
+[
+"Sundae (without topping) (KFC)",
+126,
+2.9,
+4.3,
+18.6,
+70
+]
+]
+},
+"se": {
+"p": [
+[
+"Grand Chili Cheese (MAX)",
+266,
+10.2,
+17.5,
+16.7,
+372
+],
+[
+"Grand Chili Cheese 'n' Bacon (MAX)",
+278,
+11,
+18.5,
+16.9,
+372
+],
+[
+"Dubbel Original (MAX)",
+240,
+12.4,
+15.5,
+12.7,
+297
+],
+[
+"Dubbel Frisco (MAX)",
+250,
+13.8,
+16.2,
+12.3,
+325
+],
+[
+"Cheese 'n' Bacon (MAX)",
+256,
+12.7,
+17.4,
+11.4,
+298
+],
+[
+"Classic '68 Cheese (MAX)",
+241,
+13.3,
+14.7,
+12.9,
+292
+],
+[
+"Classic '68 Cheese Jr (MAX)",
+224,
+11.3,
+10.7,
+20,
+128.8
+],
+[
+"Triple Cheese (MAX)",
+278,
+14.5,
+18.6,
+12.2,
+291.9
+],
+[
+"Frisco (MAX)",
+246,
+11.8,
+14.9,
+15.9,
+235
+],
+[
+"Dubbel Maxburgare (MAX)",
+253,
+10.3,
+16.4,
+15.6,
+225
+],
+[
+"Original (MAX)",
+222,
+9.5,
+13.7,
+14.8,
+243
+],
+[
+"Original Cheese Dunk (MAX)",
+203,
+6.5,
+13.8,
+12.4,
+370
+],
+[
+"Salad Wrap Burger (MAX)",
+184,
+10.3,
+14.7,
+2,
+293
+],
+[
+"Hamburgare med bara ketchup (MAX)",
+256,
+11.7,
+11.4,
+26.8,
+95
+],
+[
+"Hamburgare (MAX)",
+270,
+10.9,
+15.9,
+21.1,
+102
+],
+[
+"Cheeseburgare (MAX)",
+277,
+11.8,
+17,
+19.1,
+114.5
+],
+[
+"Dubbel Cheeseburgare (MAX)",
+279,
+14.9,
+17.8,
+14.6,
+158.6
+],
+[
+"BIG (MAX)",
+287,
+10.8,
+18,
+19.4,
+213.5
+],
+[
+"Specialburgare utan ägg (MAX)",
+257,
+10.5,
+17.1,
+14.4,
+262
+],
+[
+"Specialburgare utan mjölk och laktos (MAX)",
+237,
+8.2,
+15.3,
+16.1,
+245
+],
+[
+"Specialburgare utan gluten (MAX)",
+270,
+7.7,
+16.5,
+21.5,
+269
+],
+[
+"Norrlandscheese liten (MAX)",
+278,
+11.8,
+16.4,
+20.6,
+116.3
+],
+[
+"Norrlandscheese mellan (MAX)",
+273,
+12.6,
+16,
+19.6,
+181
+],
+[
+"Norrlandscheese dubbel (MAX)",
+273,
+13.6,
+17.9,
+14.2,
+285.3
+]
+]
+},
+"fi": {
+"f": [
+[
+"Double Burger (Hesburger)",
+668,
+29.2,
+41.9,
+41.7
+],
+[
+"VEKE Double Veggie Burger (Hesburger)",
+845,
+28.2,
+55.5,
+56.5
+],
+[
+"Mega Burger (Hesburger)",
+1080,
+45.0,
+73.4,
+57.3
+],
+[
+"Giant Bacon Burger (Hesburger)",
+935,
+47.1,
+62.5,
+44.4
+],
+[
+"Double Cheeseburger (Hesburger)",
+527,
+29.3,
+31.2,
+31.1
+],
+[
+"Cheeseburger (Hesburger)",
+385,
+17.1,
+21.1,
+30.5
+],
+[
+"Mini Burger (Hesburger)",
+343,
+14.6,
+17.8,
+30.0
+],
+[
+"Chicken Fillet Burger (Hesburger)",
+523,
+25.3,
+26.4,
+46.0
+],
+[
+"Chicken Burger (Hesburger)",
+720,
+22.6,
+45.6,
+52.9
+],
+[
+"Mini Chicken Burger (Hesburger)",
+389,
+12.2,
+21.0,
+36.8
+],
+[
+"VEKE Veggie Burger (Hesburger)",
+454,
+14.1,
+26.7,
+38.4
+],
+[
+"VEKE Double Cheese Veggie Burger (Hesburger)",
+672,
+28.0,
+41.3,
+46.3
+],
+[
+"VEKE Cheese Veggie Burger (Hesburger)",
+442,
+16.3,
+24.4,
+38.5
+],
+[
+"VEKE Mini Veggie Burger (Hesburger)",
+400,
+13.8,
+21.1,
+38.0
+],
+[
+"Chicken Tortilla (Hesburger)",
+573,
+27.2,
+34.3,
+37.5
+],
+[
+"VEKE Soy Tortilla (Hesburger)",
+664,
+20.2,
+42.5,
+46.6
+],
+[
+"French Fries (Hesburger)",
+267,
+3.1,
+11.9,
+37.0
+],
+[
+"French Fries, large (Hesburger)",
+374,
+4.3,
+16.7,
+51.9
+],
+[
+"Chicken Salad (Hesburger)",
+270,
+32.0,
+11.5,
+7.6
+],
+[
+"Warm Chicken Fillet Salad (Hesburger)",
+359,
+26.8,
+18.7,
+20.4
+],
+[
+"Burger Salad (Hesburger)",
+468,
+38.9,
+31.6,
+5.5
+],
+[
+"Mini Salad (Hesburger)",
+25,
+1.2,
+0.3,
+3.2
+],
+[
+"Chicken Nuggets 4 pcs + dip (Hesburger)",
+237,
+9.9,
+14.1,
+18.0
+],
+[
+"Chicken Nuggets 6 pcs + dip (Hesburger)",
+356,
+14.9,
+21.1,
+26.9
+],
+[
+"Chicken Nuggets 9 pcs + 2 dips (Hesburger)",
+534,
+22.4,
+31.7,
+40.4
+],
+[
+"Chicken Nuggets 15 pcs + 3 dips (Hesburger)",
+891,
+37.3,
+52.8,
+67.3
+],
+[
+"Mozzarella Sticks 3 pcs (Hesburger)",
+283,
+9.9,
+15.0,
+26.4
+],
+[
+"Onion Rings + dip (Hesburger)",
+192,
+3.5,
+8.8,
+22.8
+],
+[
+"VEKE Soy Fingers 6 pcs + dip (Hesburger)",
+269,
+15.8,
+14.6,
+15.4
+],
+[
+"VEKE Soy Fingers 9 pcs + 2 dips (Hesburger)",
+403,
+23.8,
+21.9,
+23.1
+],
+[
+"Paprika Mayonnaise (Hesburger)",
+273,
+0.6,
+29.2,
+2.2
+],
+[
+"Cucumber Mayonnaise (Hesburger)",
+212,
+0.9,
+22.0,
+2.3
+],
+[
+"Curry Mayonnaise (Hesburger)",
+209,
+0.7,
+21.3,
+3.5
+],
+[
+"Cheddar Cheese Sauce (Hesburger)",
+61,
+0.8,
+5.8,
+1.8
+],
+[
+"Sweet & Sour Dip (Hesburger)",
+38,
+0.2,
+0.0,
+9.0
+],
+[
+"BBQ Dip (Hesburger)",
+37,
+0.4,
+0.0,
+8.6
+],
+[
+"Ketchup (Hesburger)",
+23,
+0.3,
+0.1,
+5.2
+],
+[
+"Rocky Road (Hesburger)",
+296,
+7.0,
+12.3,
+38.9
+],
+[
+"Soft Ice Cream (Hesburger)",
+181,
+5.5,
+7.9,
+21.6
+],
+[
+"Soft Ice Cream & Chocolate Sauce (Hesburger)",
+238,
+6.0,
+10.7,
+29.0
+],
+[
+"Soft Ice Cream & Strawberry Sauce (Hesburger)",
+212,
+5.6,
+8.0,
+29.4
+],
+[
+"Mini Soft Ice Cream (Hesburger)",
+90,
+2.8,
+4.0,
+10.8
+],
+[
+"Double Chocolate Cookie (Hesburger)",
+235,
+2.7,
+11.0,
+30.8
+],
+[
+"White Chocolate Cookie (Hesburger)",
+246,
+2.5,
+11.7,
+32.5
+],
+[
+"Vanilla Milkshake 0.4 l (Hesburger)",
+355,
+12.5,
+15.4,
+41.1
+],
+[
+"Strawberry Milkshake 0.4 l (Hesburger)",
+444,
+12.7,
+17.2,
+59.1
+],
+[
+"Chocolate Milkshake 0.4 l (Hesburger)",
+449,
+12.9,
+15.6,
+63.1
+],
+[
+"Banana Milkshake 0.4 l (Hesburger)",
+460,
+12.6,
+17.7,
+62.0
+],
+[
+"Pear Milkshake 0.4 l (Hesburger)",
+395,
+12.7,
+15.6,
+49.9
+]
+]
+},
+"ee": {
+"f": [
+[
+"Double Burger (Hesburger)",
+668,
+29.2,
+41.9,
+41.7
+],
+[
+"VEKE Double Veggie Burger (Hesburger)",
+845,
+28.2,
+55.5,
+56.5
+],
+[
+"Mega Burger (Hesburger)",
+1080,
+45.0,
+73.4,
+57.3
+],
+[
+"Giant Bacon Burger (Hesburger)",
+935,
+47.1,
+62.5,
+44.4
+],
+[
+"Double Cheeseburger (Hesburger)",
+527,
+29.3,
+31.2,
+31.1
+],
+[
+"Cheeseburger (Hesburger)",
+385,
+17.1,
+21.1,
+30.5
+],
+[
+"Mini Burger (Hesburger)",
+343,
+14.6,
+17.8,
+30.0
+],
+[
+"Chicken Fillet Burger (Hesburger)",
+523,
+25.3,
+26.4,
+46.0
+],
+[
+"Chicken Burger (Hesburger)",
+720,
+22.6,
+45.6,
+52.9
+],
+[
+"Mini Chicken Burger (Hesburger)",
+389,
+12.2,
+21.0,
+36.8
+],
+[
+"VEKE Veggie Burger (Hesburger)",
+454,
+14.1,
+26.7,
+38.4
+],
+[
+"VEKE Double Cheese Veggie Burger (Hesburger)",
+672,
+28.0,
+41.3,
+46.3
+],
+[
+"VEKE Cheese Veggie Burger (Hesburger)",
+442,
+16.3,
+24.4,
+38.5
+],
+[
+"VEKE Mini Veggie Burger (Hesburger)",
+400,
+13.8,
+21.1,
+38.0
+],
+[
+"Chicken Tortilla (Hesburger)",
+573,
+27.2,
+34.3,
+37.5
+],
+[
+"VEKE Soy Tortilla (Hesburger)",
+664,
+20.2,
+42.5,
+46.6
+],
+[
+"French Fries (Hesburger)",
+267,
+3.1,
+11.9,
+37.0
+],
+[
+"French Fries, large (Hesburger)",
+374,
+4.3,
+16.7,
+51.9
+],
+[
+"Chicken Salad (Hesburger)",
+270,
+32.0,
+11.5,
+7.6
+],
+[
+"Warm Chicken Fillet Salad (Hesburger)",
+359,
+26.8,
+18.7,
+20.4
+],
+[
+"Burger Salad (Hesburger)",
+468,
+38.9,
+31.6,
+5.5
+],
+[
+"Mini Salad (Hesburger)",
+25,
+1.2,
+0.3,
+3.2
+],
+[
+"Chicken Nuggets 4 pcs + dip (Hesburger)",
+237,
+9.9,
+14.1,
+18.0
+],
+[
+"Chicken Nuggets 6 pcs + dip (Hesburger)",
+356,
+14.9,
+21.1,
+26.9
+],
+[
+"Chicken Nuggets 9 pcs + 2 dips (Hesburger)",
+534,
+22.4,
+31.7,
+40.4
+],
+[
+"Chicken Nuggets 15 pcs + 3 dips (Hesburger)",
+891,
+37.3,
+52.8,
+67.3
+],
+[
+"Mozzarella Sticks 3 pcs (Hesburger)",
+283,
+9.9,
+15.0,
+26.4
+],
+[
+"Onion Rings + dip (Hesburger)",
+192,
+3.5,
+8.8,
+22.8
+],
+[
+"VEKE Soy Fingers 6 pcs + dip (Hesburger)",
+269,
+15.8,
+14.6,
+15.4
+],
+[
+"VEKE Soy Fingers 9 pcs + 2 dips (Hesburger)",
+403,
+23.8,
+21.9,
+23.1
+],
+[
+"Paprika Mayonnaise (Hesburger)",
+273,
+0.6,
+29.2,
+2.2
+],
+[
+"Cucumber Mayonnaise (Hesburger)",
+212,
+0.9,
+22.0,
+2.3
+],
+[
+"Curry Mayonnaise (Hesburger)",
+209,
+0.7,
+21.3,
+3.5
+],
+[
+"Cheddar Cheese Sauce (Hesburger)",
+61,
+0.8,
+5.8,
+1.8
+],
+[
+"Sweet & Sour Dip (Hesburger)",
+38,
+0.2,
+0.0,
+9.0
+],
+[
+"BBQ Dip (Hesburger)",
+37,
+0.4,
+0.0,
+8.6
+],
+[
+"Ketchup (Hesburger)",
+23,
+0.3,
+0.1,
+5.2
+],
+[
+"Rocky Road (Hesburger)",
+296,
+7.0,
+12.3,
+38.9
+],
+[
+"Soft Ice Cream (Hesburger)",
+181,
+5.5,
+7.9,
+21.6
+],
+[
+"Soft Ice Cream & Chocolate Sauce (Hesburger)",
+238,
+6.0,
+10.7,
+29.0
+],
+[
+"Soft Ice Cream & Strawberry Sauce (Hesburger)",
+212,
+5.6,
+8.0,
+29.4
+],
+[
+"Mini Soft Ice Cream (Hesburger)",
+90,
+2.8,
+4.0,
+10.8
+],
+[
+"Double Chocolate Cookie (Hesburger)",
+235,
+2.7,
+11.0,
+30.8
+],
+[
+"White Chocolate Cookie (Hesburger)",
+246,
+2.5,
+11.7,
+32.5
+],
+[
+"Vanilla Milkshake 0.4 l (Hesburger)",
+355,
+12.5,
+15.4,
+41.1
+],
+[
+"Strawberry Milkshake 0.4 l (Hesburger)",
+444,
+12.7,
+17.2,
+59.1
+],
+[
+"Chocolate Milkshake 0.4 l (Hesburger)",
+449,
+12.9,
+15.6,
+63.1
+],
+[
+"Banana Milkshake 0.4 l (Hesburger)",
+460,
+12.6,
+17.7,
+62.0
+],
+[
+"Pear Milkshake 0.4 l (Hesburger)",
+395,
+12.7,
+15.6,
+49.9
+]
+]
+},
+"lv": {
+"f": [
+[
+"Double Burger (Hesburger)",
+668,
+29.2,
+41.9,
+41.7
+],
+[
+"VEKE Double Veggie Burger (Hesburger)",
+845,
+28.2,
+55.5,
+56.5
+],
+[
+"Mega Burger (Hesburger)",
+1080,
+45.0,
+73.4,
+57.3
+],
+[
+"Giant Bacon Burger (Hesburger)",
+935,
+47.1,
+62.5,
+44.4
+],
+[
+"Double Cheeseburger (Hesburger)",
+527,
+29.3,
+31.2,
+31.1
+],
+[
+"Cheeseburger (Hesburger)",
+385,
+17.1,
+21.1,
+30.5
+],
+[
+"Mini Burger (Hesburger)",
+343,
+14.6,
+17.8,
+30.0
+],
+[
+"Chicken Fillet Burger (Hesburger)",
+523,
+25.3,
+26.4,
+46.0
+],
+[
+"Chicken Burger (Hesburger)",
+720,
+22.6,
+45.6,
+52.9
+],
+[
+"Mini Chicken Burger (Hesburger)",
+389,
+12.2,
+21.0,
+36.8
+],
+[
+"VEKE Veggie Burger (Hesburger)",
+454,
+14.1,
+26.7,
+38.4
+],
+[
+"VEKE Double Cheese Veggie Burger (Hesburger)",
+672,
+28.0,
+41.3,
+46.3
+],
+[
+"VEKE Cheese Veggie Burger (Hesburger)",
+442,
+16.3,
+24.4,
+38.5
+],
+[
+"VEKE Mini Veggie Burger (Hesburger)",
+400,
+13.8,
+21.1,
+38.0
+],
+[
+"Chicken Tortilla (Hesburger)",
+573,
+27.2,
+34.3,
+37.5
+],
+[
+"VEKE Soy Tortilla (Hesburger)",
+664,
+20.2,
+42.5,
+46.6
+],
+[
+"French Fries (Hesburger)",
+267,
+3.1,
+11.9,
+37.0
+],
+[
+"French Fries, large (Hesburger)",
+374,
+4.3,
+16.7,
+51.9
+],
+[
+"Chicken Salad (Hesburger)",
+270,
+32.0,
+11.5,
+7.6
+],
+[
+"Warm Chicken Fillet Salad (Hesburger)",
+359,
+26.8,
+18.7,
+20.4
+],
+[
+"Burger Salad (Hesburger)",
+468,
+38.9,
+31.6,
+5.5
+],
+[
+"Mini Salad (Hesburger)",
+25,
+1.2,
+0.3,
+3.2
+],
+[
+"Chicken Nuggets 4 pcs + dip (Hesburger)",
+237,
+9.9,
+14.1,
+18.0
+],
+[
+"Chicken Nuggets 6 pcs + dip (Hesburger)",
+356,
+14.9,
+21.1,
+26.9
+],
+[
+"Chicken Nuggets 9 pcs + 2 dips (Hesburger)",
+534,
+22.4,
+31.7,
+40.4
+],
+[
+"Chicken Nuggets 15 pcs + 3 dips (Hesburger)",
+891,
+37.3,
+52.8,
+67.3
+],
+[
+"Mozzarella Sticks 3 pcs (Hesburger)",
+283,
+9.9,
+15.0,
+26.4
+],
+[
+"Onion Rings + dip (Hesburger)",
+192,
+3.5,
+8.8,
+22.8
+],
+[
+"VEKE Soy Fingers 6 pcs + dip (Hesburger)",
+269,
+15.8,
+14.6,
+15.4
+],
+[
+"VEKE Soy Fingers 9 pcs + 2 dips (Hesburger)",
+403,
+23.8,
+21.9,
+23.1
+],
+[
+"Paprika Mayonnaise (Hesburger)",
+273,
+0.6,
+29.2,
+2.2
+],
+[
+"Cucumber Mayonnaise (Hesburger)",
+212,
+0.9,
+22.0,
+2.3
+],
+[
+"Curry Mayonnaise (Hesburger)",
+209,
+0.7,
+21.3,
+3.5
+],
+[
+"Cheddar Cheese Sauce (Hesburger)",
+61,
+0.8,
+5.8,
+1.8
+],
+[
+"Sweet & Sour Dip (Hesburger)",
+38,
+0.2,
+0.0,
+9.0
+],
+[
+"BBQ Dip (Hesburger)",
+37,
+0.4,
+0.0,
+8.6
+],
+[
+"Ketchup (Hesburger)",
+23,
+0.3,
+0.1,
+5.2
+],
+[
+"Rocky Road (Hesburger)",
+296,
+7.0,
+12.3,
+38.9
+],
+[
+"Soft Ice Cream (Hesburger)",
+181,
+5.5,
+7.9,
+21.6
+],
+[
+"Soft Ice Cream & Chocolate Sauce (Hesburger)",
+238,
+6.0,
+10.7,
+29.0
+],
+[
+"Soft Ice Cream & Strawberry Sauce (Hesburger)",
+212,
+5.6,
+8.0,
+29.4
+],
+[
+"Mini Soft Ice Cream (Hesburger)",
+90,
+2.8,
+4.0,
+10.8
+],
+[
+"Double Chocolate Cookie (Hesburger)",
+235,
+2.7,
+11.0,
+30.8
+],
+[
+"White Chocolate Cookie (Hesburger)",
+246,
+2.5,
+11.7,
+32.5
+],
+[
+"Vanilla Milkshake 0.4 l (Hesburger)",
+355,
+12.5,
+15.4,
+41.1
+],
+[
+"Strawberry Milkshake 0.4 l (Hesburger)",
+444,
+12.7,
+17.2,
+59.1
+],
+[
+"Chocolate Milkshake 0.4 l (Hesburger)",
+449,
+12.9,
+15.6,
+63.1
+],
+[
+"Banana Milkshake 0.4 l (Hesburger)",
+460,
+12.6,
+17.7,
+62.0
+],
+[
+"Pear Milkshake 0.4 l (Hesburger)",
+395,
+12.7,
+15.6,
+49.9
+]
+]
+},
+"lt": {
+"f": [
+[
+"Double Burger (Hesburger)",
+668,
+29.2,
+41.9,
+41.7
+],
+[
+"VEKE Double Veggie Burger (Hesburger)",
+845,
+28.2,
+55.5,
+56.5
+],
+[
+"Mega Burger (Hesburger)",
+1080,
+45.0,
+73.4,
+57.3
+],
+[
+"Giant Bacon Burger (Hesburger)",
+935,
+47.1,
+62.5,
+44.4
+],
+[
+"Double Cheeseburger (Hesburger)",
+527,
+29.3,
+31.2,
+31.1
+],
+[
+"Cheeseburger (Hesburger)",
+385,
+17.1,
+21.1,
+30.5
+],
+[
+"Mini Burger (Hesburger)",
+343,
+14.6,
+17.8,
+30.0
+],
+[
+"Chicken Fillet Burger (Hesburger)",
+523,
+25.3,
+26.4,
+46.0
+],
+[
+"Chicken Burger (Hesburger)",
+720,
+22.6,
+45.6,
+52.9
+],
+[
+"Mini Chicken Burger (Hesburger)",
+389,
+12.2,
+21.0,
+36.8
+],
+[
+"VEKE Veggie Burger (Hesburger)",
+454,
+14.1,
+26.7,
+38.4
+],
+[
+"VEKE Double Cheese Veggie Burger (Hesburger)",
+672,
+28.0,
+41.3,
+46.3
+],
+[
+"VEKE Cheese Veggie Burger (Hesburger)",
+442,
+16.3,
+24.4,
+38.5
+],
+[
+"VEKE Mini Veggie Burger (Hesburger)",
+400,
+13.8,
+21.1,
+38.0
+],
+[
+"Chicken Tortilla (Hesburger)",
+573,
+27.2,
+34.3,
+37.5
+],
+[
+"VEKE Soy Tortilla (Hesburger)",
+664,
+20.2,
+42.5,
+46.6
+],
+[
+"French Fries (Hesburger)",
+267,
+3.1,
+11.9,
+37.0
+],
+[
+"French Fries, large (Hesburger)",
+374,
+4.3,
+16.7,
+51.9
+],
+[
+"Chicken Salad (Hesburger)",
+270,
+32.0,
+11.5,
+7.6
+],
+[
+"Warm Chicken Fillet Salad (Hesburger)",
+359,
+26.8,
+18.7,
+20.4
+],
+[
+"Burger Salad (Hesburger)",
+468,
+38.9,
+31.6,
+5.5
+],
+[
+"Mini Salad (Hesburger)",
+25,
+1.2,
+0.3,
+3.2
+],
+[
+"Chicken Nuggets 4 pcs + dip (Hesburger)",
+237,
+9.9,
+14.1,
+18.0
+],
+[
+"Chicken Nuggets 6 pcs + dip (Hesburger)",
+356,
+14.9,
+21.1,
+26.9
+],
+[
+"Chicken Nuggets 9 pcs + 2 dips (Hesburger)",
+534,
+22.4,
+31.7,
+40.4
+],
+[
+"Chicken Nuggets 15 pcs + 3 dips (Hesburger)",
+891,
+37.3,
+52.8,
+67.3
+],
+[
+"Mozzarella Sticks 3 pcs (Hesburger)",
+283,
+9.9,
+15.0,
+26.4
+],
+[
+"Onion Rings + dip (Hesburger)",
+192,
+3.5,
+8.8,
+22.8
+],
+[
+"VEKE Soy Fingers 6 pcs + dip (Hesburger)",
+269,
+15.8,
+14.6,
+15.4
+],
+[
+"VEKE Soy Fingers 9 pcs + 2 dips (Hesburger)",
+403,
+23.8,
+21.9,
+23.1
+],
+[
+"Paprika Mayonnaise (Hesburger)",
+273,
+0.6,
+29.2,
+2.2
+],
+[
+"Cucumber Mayonnaise (Hesburger)",
+212,
+0.9,
+22.0,
+2.3
+],
+[
+"Curry Mayonnaise (Hesburger)",
+209,
+0.7,
+21.3,
+3.5
+],
+[
+"Cheddar Cheese Sauce (Hesburger)",
+61,
+0.8,
+5.8,
+1.8
+],
+[
+"Sweet & Sour Dip (Hesburger)",
+38,
+0.2,
+0.0,
+9.0
+],
+[
+"BBQ Dip (Hesburger)",
+37,
+0.4,
+0.0,
+8.6
+],
+[
+"Ketchup (Hesburger)",
+23,
+0.3,
+0.1,
+5.2
+],
+[
+"Rocky Road (Hesburger)",
+296,
+7.0,
+12.3,
+38.9
+],
+[
+"Soft Ice Cream (Hesburger)",
+181,
+5.5,
+7.9,
+21.6
+],
+[
+"Soft Ice Cream & Chocolate Sauce (Hesburger)",
+238,
+6.0,
+10.7,
+29.0
+],
+[
+"Soft Ice Cream & Strawberry Sauce (Hesburger)",
+212,
+5.6,
+8.0,
+29.4
+],
+[
+"Mini Soft Ice Cream (Hesburger)",
+90,
+2.8,
+4.0,
+10.8
+],
+[
+"Double Chocolate Cookie (Hesburger)",
+235,
+2.7,
+11.0,
+30.8
+],
+[
+"White Chocolate Cookie (Hesburger)",
+246,
+2.5,
+11.7,
+32.5
+],
+[
+"Vanilla Milkshake 0.4 l (Hesburger)",
+355,
+12.5,
+15.4,
+41.1
+],
+[
+"Strawberry Milkshake 0.4 l (Hesburger)",
+444,
+12.7,
+17.2,
+59.1
+],
+[
+"Chocolate Milkshake 0.4 l (Hesburger)",
+449,
+12.9,
+15.6,
+63.1
+],
+[
+"Banana Milkshake 0.4 l (Hesburger)",
+460,
+12.6,
+17.7,
+62.0
+],
+[
+"Pear Milkshake 0.4 l (Hesburger)",
+395,
+12.7,
+15.6,
+49.9
+]
+]
+}
+}

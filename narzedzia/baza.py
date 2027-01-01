@@ -8,7 +8,7 @@ import gzip, heapq, json, os, re, sys, time, unicodedata, urllib.request, dateti
 
 URL = 'https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz'
 MAX = 100000   # produktów na kraj
-REGION = 20000  # tyle najwyżej z każdego sąsiada, gdy własnych jest mało
+REGION = 40000  # tyle najwyżej z każdego sąsiada, gdy własnych jest mało
 BRAKI = 300  # ile popularnych produktów bez wartości wypisać dla Polski
 
 # kod: (tagi w Open Food Facts, sąsiedzi do uzupełnienia)
@@ -27,6 +27,10 @@ K = {
  'al': (['albania'], ['it', 'gr', 'rs']), 'am': (['armenia'], ['ua', 'md', 'bg']), 'gr': (['greece'], ['cy']), 'cy': (['cyprus'], ['gr', 'gb']), 'mt': (['malta'], ['gb', 'it']),
 }
 TAG = {'en:' + t: k for k, (tags, _) in K.items() for t in tags}
+_Z = {'de': 'BLS 4.0, Max Rubner-Institut, CC BY 4.0', 'gb': 'CoFID 2021, Public Health England, OGL v3.0', 'fi': 'Fineli, THL, CC BY 4.0',
+      'no': 'Matvaretabellen, Mattilsynet, CC BY 4.0', 'se': 'Livsmedelsdatabasen, Livsmedelsverket, CC BY 4.0', 'dk': 'Frida, DTU Fødevareinstituttet, CC BY 4.0',
+      'fr': 'Ciqual 2025, Anses, Licence Ouverte 2.0'}
+ZRODLA = {**_Z, 'at': _Z['de'], 'ch': _Z['de'] + '; ' + _Z['fr'], 'lu': _Z['de'] + '; ' + _Z['fr'], 'be': _Z['fr'], 'ie': _Z['gb'], 'mt': _Z['gb']}
 BAD = {'unknown', 'inconnu', 'unbekannt', 'desconocido', 'nieznany', 'test', 'product', 'produkt', 'n/a', 'na', 'none', 'null', 'xxx'}
 
 
@@ -69,6 +73,18 @@ SIEC = [(re.compile(r, re.I), set(k.split())) for r, k in (
     (r"\bpenny\b", 'at cz hu ro'),
     (r"\b(spar|despar|s-budget)\b", 'at hu si hr ie no dk gr cy al'),
 )]
+# Marki sprzedawane w całej Europie: dopełniają mniejsze kraje (ten sam jogurt czy baton jest i w Słowenii, i w Islandii).
+MARKI = re.compile(r"\b(coca[- ]?cola|pepsi|fanta|sprite|7 ?up|schweppes|lipton|nestea|fuze ?tea|red bull|monster|powerade|gatorade|dr\.? pepper|mountain dew"
+    r"|nestl[eé]|nesquik|nescaf[eé]|nespresso|maggi|knorr|kit ?kat|smarties|milka|oreo|toblerone|philadelphia|c[oô]te d'or|belvita|tuc"
+    r"|kinder|ferrero|nutella|raffaello|tic tac|lindt|ritter sport|merci|toffifee|werther'?s|haribo|mentos|chupa chups|skittles|m ?& ?m'?s?|snickers|twix|bounty|milky way|maltesers"
+    r"|lay'?s|pringles|doritos|cheetos|lorenz|crunchips|chio|kellogg'?s|cheerios|quaker|weetabix|nature valley"
+    r"|danone|activia|actimel|danonino|alpro|oatly|zott|ehrmann|arla|lurpak|valio|campina|landliebe|pr[eé]sident|galbani|babybel|boursin|la vache qui rit|leerdammer|hochland|kiri|emmi|fage"
+    r"|barilla|de cecco|buitoni|mutti|rummo|garofalo|ben'?s original|uncle ben'?s|heinz|hellmann'?s|calv[eé]|kikkoman|tabasco|old el paso|santa maria|patak'?s|blue dragon"
+    r"|dr\.? oetker|findus|iglo|mccain|aviko|bonduelle|bird'?s eye|john west|rio mare|calvo|saupiquet|k[uü]hne|develey|thomy"
+    r"|ben ?& ?jerry'?s|magnum|h[aä]agen|cornetto|carte d'or|langnese|algida"
+    r"|garden gourmet|beyond meat|quorn|vivera|violife|rama|flora|becel|bertolli|wasa|finn crisp|leibniz|bahlsen|manner|loacker|lotus|biscoff|mcvitie'?s|walkers|st\.? dalfour|bonne maman|schwartau|zentis"
+    r"|hipp|bebivita|evian|volvic|perrier|san pellegrino|vittel|innocent|tropicana|granini|rauch|hohes c|capri[- ]?sun|optimum nutrition|myprotein|esn|foodspring|biotech ?usa|scitec|barebells|nocco|celsius|quest|grenade|powerbar|clif|corny|huel|yfood)\b", re.I)
+
 SIEC_Z = ['de', 'at', 'pl', 'cz', 'sk', 'hu', 'ro', 'hr', 'si', 'bg', 'lt', 'it', 'es', 'pt', 'fr', 'be', 'nl', 'gb', 'ie', 'dk', 'se', 'fi', 'gr']
 SIEC_ILE = 2000   # tyle najwyżej z jednej sieci z jednego kraju
 
@@ -310,8 +326,23 @@ def main():
         kosz = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'koszyk.json'), encoding='utf-8'))
     except OSError:
         pass
+    # Lokalne sieci fast food z oficjalnych tabel: p = z wagą porcji (na 100 g), f = same porcje (czyta aplikacja od 2.2).
+    panstwo, panstwo_log = {}, []
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import panstwowe
+        panstwo, panstwo_log = panstwowe.wczytaj(os.path.join(out, 'zrodla'))
+    except Exception as e:
+        print('Tabele państwowe pominięte:', repr(e), flush=True)
+    fast = {}
+    try:
+        fast = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fastfood.json'), encoding='utf-8'))
+    except OSError:
+        pass
     test = ['', '## Test: codzienne zakupy', '', 'Ile zwykłych rzeczy ma w pliku kraju co najmniej 3 produkty.', '', '| Kraj | Znalezione | Brakuje |', '|---|---|---|']
     sieci = {(i, nb): [x for x in srt[nb] if x[1][7] and r.search(x[1][0])][:SIEC_ILE] for i, (r, _) in enumerate(SIEC) for nb in SIEC_Z}
+    z_tabeli = {}
+    marki = {nb: [x for x in srt[nb] if x[1][7] and MARKI.search(x[1][0])] for nb in SIEC_Z}
     for k, (_, near) in K.items():
         seen = set()
         own = uniq(srt[k], seen, MAX, k)
@@ -329,9 +360,27 @@ def main():
             wolne = MAX - len(own) - len(extra) - len(siec)
             if nb != k and k in SIEC[i][1] and wolne > 0:
                 siec += uniq(l, seen, wolne, k)
+        # Dalej: marki obecne w całej Europie, po tyle samo z każdego kraju, aż zapełni się plik.
+        for ile in (1500, 4000, 12000):
+            for nb in SIEC_Z:
+                wolne = MAX - len(own) - len(extra) - len(siec)
+                if wolne <= 0:
+                    break
+                if nb != k and nb not in near:
+                    siec += uniq(marki[nb][:ile], seen, wolne, k)
         extra += siec
-        lst = own + extra
-        body = json.dumps({'v': today, 'src': 'Open Food Facts, ODbL', 'own': len(own), 'p': lst}, ensure_ascii=False, separators=(',', ':'))
+        ff = fast.get(k, {})
+        # Zwykłe jedzenie z państwowej tabeli, bez tego, co już jest pod tą samą nazwą.
+        tabela = []
+        for r in panstwo.get(k, []):
+            kk = (key(r[0]), round(r[1] / 15))
+            if kk not in seen:
+                seen.add(kk)
+                tabela.append(r)
+        z_tabeli[k] = len(tabela)
+        # Najpierw fast food i popularne sklepowe, potem tabela państwowa, na końcu sąsiedzi, sieci i marki.
+        lst = [[*r, '', ''] for r in ff.get('p', [])] + own + tabela + extra
+        body = json.dumps({'v': today, 'src': 'Open Food Facts, ODbL' + ('; ' + ZRODLA[k] if z_tabeli[k] else ''), 'own': len(own), **({'f': ff['f']} if ff.get('f') else {}), 'p': lst}, ensure_ascii=False, separators=(',', ':'))
         with open(f'{out}/{k}.json', 'w', encoding='utf-8') as f:
             f.write(body)
         gz = len(gzip.compress(body.encode()))
@@ -345,6 +394,8 @@ def main():
             test.append(f'| {k.upper()} | {q - len(bad)} z {q} | {", ".join(bad) or "–"} |')
         rep.append(f'| {k.upper()} | {have[k]} | {good[k]} | {kodem[k]} | {len(own)} | {len(extra)} | **{len(lst)}** | {gz >> 10} KB |')
     rep += ['', f'**Różnych produktów łącznie: {len(codes)}** (wierszy w plikach: {s_all})', '', f'Uzupełnione przez AI ze zdjęć: {z_ai}.', '', f'Przejrzano {total} produktów. Odrzucone: ' + ', '.join(f'{a}: {b}' for a, b in why.most_common()) + '.', *test, '']
+    rep += ['## Państwowe tabele żywności', '', 'Źródła: ' + ', '.join(panstwo_log) + '.', '', *(f'- {k.upper()}: {n} pozycji ({ZRODLA[k]})' for k, n in z_tabeli.items() if n), '']
+    rep += ['## Fast food z oficjalnych tabel', '', *(f'- {k.upper()}: {sum(map(len, v.values()))} pozycji' for k, v in fast.items()), '']
     json.dump(info, open(f'{out}/index.json', 'w'))
     braki.sort(key=lambda x: (-x[0], x[1]))
     with open(f'{out}/BRAKI-PL.md', 'w', encoding='utf-8') as f:
