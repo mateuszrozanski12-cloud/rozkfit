@@ -1,4 +1,4 @@
-# Popularne w Polsce, ale bez wartości (2026-12-31)
+# Popularne w Polsce, ale bez wartości (2027-01-01)
 
 Wystarczy zeskanować w Rozanfit i zrobić zdjęcie tabelki.
 
